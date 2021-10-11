@@ -55,8 +55,11 @@
 29 : 59
 - [[벌크성 수정 쿼리]]
 16 : 06
-- [[@EntityGraph]]
-24 : 13
+- [[@EntityGraph]] 24 : 13
+  - [JPA Fetch Join과 페이징 문제](https://hyunsoori.tistory.com/14)
+  - [jpa-fetch-join](https://velog.io/@rainmaker007/jpa-fetch-join)
+  - [[JPA] @EntityGraph를 OnetoMany에 적용 시 페이징 처리 안 되는 이슈](https://coco-log.tistory.com/127)
+
 - [[JPA Hint & Lock]]
 16 : 40
 #### 섹션 5. 확장 기능
