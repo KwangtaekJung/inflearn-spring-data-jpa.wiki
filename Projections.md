@@ -5,13 +5,13 @@
 - 전체 엔티티가 아니라 만약 회원 이름만 딱 조회하고 싶으면?
 ```java
 public interface UsernameOnly {
-String getUsername();
+  String getUsername();
 }
 ```
 - 조회할 엔티티의 필드를 getter 형식으로 지정하면 해당 필드만 선택해서 조회(Projection)
 ```java
 public interface MemberRepository ... {
-List<UsernameOnly> findProjectionsByUsername(String username);
+  List<UsernameOnly> findProjectionsByUsername(String username);
 }
 ```
 - 메서드 이름은 자유, 반환 타입으로 인지
@@ -46,15 +46,15 @@ where m.username=‘m1’;
 - 프로퍼티 형식(getter)의 인터페이스를 제공하면, 구현체는 스프링 데이터 JPA가 제공
 ```java
 public interface UsernameOnly {
-String getUsername();
+  String getUsername();
 }
 ```
 #### 인터페이스 기반 Open Proejctions
 - 다음과 같이 스프링의 SpEL 문법도 지원
 ```java
 public interface UsernameOnly {
-@Value("#{target.username + ' ' + target.age + ' ' + target.team.name}")
-String getUsername();
+  @Value("#{target.username + ' ' + target.age + ' ' + target.team.name}")
+  String getUsername();
 }
 ```
 - 단! 이렇게 SpEL문법을 사용하면, DB에서 엔티티 필드를 다 조회해온 다음에 계산한다! 따라서 JPQL SELECT 절 최적화가 안된다.
@@ -64,13 +64,15 @@ String getUsername();
 - 생성자의 파라미터 이름으로 매칭
 ```java
 public class UsernameOnlyDto {
-private final String username;
-public UsernameOnlyDto(String username) {
-this.username = username;
-}
-public String getUsername() {
-return username;
-}
+  private final String username;
+
+  public UsernameOnlyDto(String username) {
+    this.username = username;
+  }
+
+  public String getUsername() {
+    return username;
+  }
 }
 ```
 
@@ -87,11 +89,12 @@ List<UsernameOnly> result = memberRepository.findProjectionsByUsername("m1", Use
 #### 중첩 구조 처리
 ```java
 public interface NestedClosedProjection {
-String getUsername();
-TeamInfo getTeam();
-interface TeamInfo {
-String getName();
-}
+  String getUsername();
+  TeamInfo getTeam();
+
+  interface TeamInfo {
+    String getName();
+  }
 }
 ```
 ```
